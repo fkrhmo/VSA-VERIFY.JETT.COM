@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef2f8">
+<title>التحقق من الوثائق | JET</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="header-inner">
+    <img src="jet-logo.jpg" alt="JET">
+    <div class="header-options">
+      <span class="live-status">
+        <span class="live-dot"></span>
+        نظام التحقق
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="shield">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 4L39 10V22C39 32 32 40 24 44C16 40 9 32 9 22V10L24 4Z"
+          fill="none" stroke="currentColor" stroke-width="3.5"
+          stroke-linejoin="round"/>
+        <path d="M17 23L22 28L32 17"
+          fill="none" stroke="currentColor" stroke-width="3.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>التحقق من الوثائق الرسمية</h1>
+    <p>شركة جت لنقل الركاب | JET</p>
+  </section>
+
+  <section class="security-card">
+    <div class="warning-icon">⚠</div>
+    <h2>تحذير أمني - تحقق من النطاق</h2>
+    <p>تأكد من أنك تستخدم الموقع الرسمي المعتمد للتحقق من الوثائق.</p>
+    <div class="domain-box">
+      <span id="site-domain">الموقع الرسمي</span>
+      <span class="lock-icon">♙</span>
+    </div>
+    <p class="security-note">تحقق دائماً من عنوان الموقع في متصفحك.</p>
+  </section>
+
+  <section id="result" aria-live="polite">
+    <div class="card">
+      <p class="muted">جارٍ تحميل بيانات التحقق...</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="legal-footer">
+  <p class="copyright">شركة جت لنقل الركاب JET</p>
+</footer>
+
+<script>
+const domainElement = document.getElementById('site-domain');
+if (domainElement && location.hostname !== 'localhost') {
+  domainElement.textContent = location.hostname;
+}
+</script>
+<script src="verify.js"></script>
+
+</body>
+</html>

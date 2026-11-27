@@ -1,0 +1,8 @@
+{
+  "name": "jet-document-portal",
+  "version": "1.0.0",
+  "description": "JET passenger transport document verification portal",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2", "multer": "^2.0.2", "qrcode": "^1.5.4" }
+}
