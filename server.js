@@ -49,37 +49,4 @@ app.get('/api/admin/qr/:code',auth,async(req,res)=>{const code=req.params.code;c
 app.get('/verify.html',(req,res)=>res.sendFile(path.join(__dirname,'public','verify.html')));
 app.get('/admin.html',(req,res)=>res.sendFile(path.join(__dirname,'public','admin.html')));
 
-app.post('/api/admin/migrate',auth,upload.array('files',10),(req,res)=>{
-  const uploaded=req.files||[];
-  try {
-    if(readDocs().length!==0) {
-      uploaded.forEach(f=>fs.unlinkSync(f.path));
-      return res.status(409).json({error:'Destination is not empty'});
-    }
-    const incoming=JSON.parse(req.body.manifest||'null');
-    if(!Array.isArray(incoming)||incoming.length!==4)
-      throw new Error('Expected four records');
-
-    const files=new Map(uploaded.map(f=>[f.originalname,f.filename]));
-    const docs=incoming.map(d=>{
-      if(!d||!d.id||!d.code) throw new Error('Invalid record');
-      const copy={...d};
-      if(d.filename) {
-        const saved=files.get(path.basename(d.filename));
-        if(!saved) throw new Error('Missing image: '+d.filename);
-        copy.filename=saved;
-      }
-      return copy;
-    });
-
-    if(docs.filter(d=>d.filename).length!==uploaded.length)
-      throw new Error('File count mismatch');
-
-    writeDocs(docs);
-    res.json({ok:true,documents:docs.length,files:uploaded.length});
-  } catch(e) {
-    uploaded.forEach(f=>{try{fs.unlinkSync(f.path)}catch(_){}});
-    res.status(400).json({error:e.message});
-  }
-});
 app.listen(PORT,'0.0.0.0',()=>console.log(`JET portal running at http://localhost:${PORT}`));
